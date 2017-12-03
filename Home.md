@@ -10,7 +10,9 @@ npm install -g protractor
 
 webdriver-manager update
 
+To install the latest official version, use NPM:
 
+npm install jasmine-node -g
 
 **bower install** :
 
