@@ -1,3 +1,7 @@
 **Welcome to the Protractor wiki!**
 
 Protractor is an end to end test framework for AngualrJS applications.
+
+Install Node.js
+
+Install npm install -g protractor
