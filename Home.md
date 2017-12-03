@@ -26,3 +26,8 @@ npm install -g bower
 node package manager will install node packages.
 
 browser package manager libraries need to run client side code to run.
+
+**Run Grunt**:
+
+Grunt is a task-based command line build tool for JavaScript projects. Here's the idea: when working on a JavaScript project, there are a bunch of things you'll want to do regularly.
+
