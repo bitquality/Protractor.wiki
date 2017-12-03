@@ -15,3 +15,14 @@ webdriver-manager start
 e.g. protractor will start 
 
 localhost:4444/wd/hub/static/resource/hub.html
+
+
+**bower install** :
+
+please make sure git is installed 
+
+npm install -g bower
+
+node package manager will install node packages.
+
+browser package manager libraries need to run client side code to run.
