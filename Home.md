@@ -11,3 +11,7 @@ npm install -g protractor
 webdriver-manager update
 
 webdriver-manager start
+
+e.g. protractor will start 
+
+localhost:4444/wd/hub/static/resource/hub.html
