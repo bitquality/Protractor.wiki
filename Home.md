@@ -10,11 +10,6 @@ npm install -g protractor
 
 webdriver-manager update
 
-webdriver-manager start
-
-e.g. protractor will start 
-
-localhost:4444/wd/hub/static/resource/hub.html
 
 
 **bower install** :
@@ -30,4 +25,15 @@ browser package manager libraries need to run client side code to run.
 **Run Grunt**:
 
 Grunt is a task-based command line build tool for JavaScript projects. Here's the idea: when working on a JavaScript project, there are a bunch of things you'll want to do regularly.
+
+
+**Running protractor tests:**
+
+protractor conf.js
+
+webdriver-manager start
+
+e.g. protractor will start 
+
+localhost:4444/wd/hub/static/resource/hub.html
 
