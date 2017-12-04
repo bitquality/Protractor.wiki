@@ -39,3 +39,7 @@ e.g. protractor will start
 
 localhost:4444/wd/hub/static/resource/hub.html
 
+
+AngularJS Install Command:
+npm install -g @angular or 
+npm install -g @angular/cli
