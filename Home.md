@@ -43,3 +43,44 @@ localhost:4444/wd/hub/static/resource/hub.html
 AngularJS Install Command:
 npm install -g @angular or 
 npm install -g @angular/cli
+
+
+## Protractor Locators:
+by.*
+by.id
+by.linkText
+by.name
+by.tagName
+by.xPath
+by.addLocator
+
+
+Specific Locators:
+
+1.by.binding('name')
+
+<div>{{name}}</div>
+
+2.by.model('name')
+
+<input ng-model="name">
+
+
+3.by.css('.primary.header')
+
+<div class="primary header">Welcome User</div>
+
+
+4.by.buttonText('Submit')	
+
+<button>Submit</button>
+
+
+5.by.repeater('u in users')
+
+ <li> ng-repeat="u in users">{{u.name}}</li>
+
+6.select ng-options="r for r in SalaryType">
+  </select>
+
+  by.options('r for r in SalaryType')
