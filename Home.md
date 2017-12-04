@@ -129,3 +129,7 @@ configuration.js suites details:
 
      `regression: './regression/*.spec.js'`
 `}`
+
+**Wait command in protractor**:
+
+browser.driver.sleep(10000);
