@@ -46,12 +46,17 @@ npm install -g @angular/cli
 
 
 ## Protractor Locators:
-by.*
+
 by.id
+
 by.linkText
+
 by.name
+
 by.tagName
+
 by.xPath
+
 by.addLocator
 
 
