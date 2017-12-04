@@ -95,7 +95,13 @@ Specific Locators:
 
 Import POM:
 
-var loginPage = require('./pages/loginpage.js')
+var LoginPage = require('./pages/loginpage.js')
+
+Usage:
+
+var loginPage = new LoginPage();
+
+console.log(loginPage.learnbutton.getText())
 
 Declare POM:
 
