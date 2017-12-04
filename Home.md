@@ -125,7 +125,7 @@ configuration.js suites details:
 
     `smoke: './smoke/*.spec.js',`
 
-     `func : './**/*.spec.js',`
+     `all : './**/*.spec.js',`
 
      `regression: './regression/*.spec.js'`
 `}`
