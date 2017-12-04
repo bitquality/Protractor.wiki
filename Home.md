@@ -117,7 +117,7 @@ Declare POM:
 
 Run a particular Suite in Protractor
 
-protractor configuration.js --suite=smoke
+protractor configuration.js --suite=smoke,regression
 
 configuration.js suites details:
 
