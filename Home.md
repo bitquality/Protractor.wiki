@@ -118,3 +118,11 @@ Declare POM:
 Run a particular Suite in Protractor
 
 protractor configuration.js --suite=create
+
+configuration.js suites details:
+
+suites: {
+    smoke: './smoke/*.spec.js',
+     func : './**/*.spec.js',
+     regression: './ratings/*.spec.js'
+}
