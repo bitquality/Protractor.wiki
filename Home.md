@@ -100,6 +100,9 @@ var loginPage = require('./pages/loginpage.js')
 Declare POM:
 
 `module.exports=function(){`
+
 	`this.loginbutton = element(by.model('person.login'));`
+
         `this.learnbutton = element(by.partialLinkText('LEARN'));`
+
 `}`
