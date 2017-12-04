@@ -112,3 +112,9 @@ Declare POM:
         `this.learnbutton = element(by.partialLinkText('LEARN'));`
 
 `}`
+
+## Suites in protractor: 
+
+Run a particular Suite in Protractor
+
+protractor configuration.js --suite=create
