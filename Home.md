@@ -133,3 +133,71 @@ configuration.js suites details:
 **Wait command in protractor**:
 
 browser.driver.sleep(10000);
+
+
+### Sample code:
+
+**Sample protractor config:**
+
+`exports.config = {`
+     `seleniumAddress: 'http://localhost:4444/wd/hub',`
+    `// specs: ['./**/*.Spec.js'],`
+     `specs: ['spec/HomePageObjectSpec.js'],`
+     `onPrepare: function () {`
+        `browser.driver.manage().window().setSize(1680, 1050);`
+     `},`
+  `}`
+
+**Sample POM page:**
+
+
+`var HomePage = function() {`
+      `this.centerStageButtons = element(by.css(".center.stage-buttons"));`
+
+      `this.viewOnGitHubButton = this.centerStageButtons.all(by.css(".btn.btn-large")).get(0);`
+      `this.downloadButton = this.centerStageButtons.element(by.css(".btn-primary"));`
+      `this.designDocsButton = this.centerStageButtons.element(by.css(".btn-warning"));`
+   `};`
+
+**Sample spec file:**
+
+`var LoginPage = require('././pages/loginpage.js')`
+
+`describe('Test angularjs.org Website:', function() {`
+
+     `beforeEach(function() {`
+        `var loginPage=new LoginPage();`
+        `//browser.get('https://angularjs.org/');`
+        `browser.get(loginPage.url);`
+
+        `browser.waitForAngular();`
+
+     `});`
+
+`describe('When Home Page is ready',function(){`
+
+
+     `it('click on button',function(){`
+       `var links = element.all(by.tagName('a'));`
+       `links.each(function (item) {`
+         `item.getText().then(function(label){`
+           `//if(label.indexOf('LEARN') !== -1) {`
+           `if(label=='LEARN') {`
+             `console.log(label);`
+             `expect(label).toMatch('LEARN');`
+             `item.click();`
+               `// Yup, I have EUR in me.`
+             `}`
+         `});`
+
+       `});`
+
+     `});`
+`});`
+    `// it('should have a three buttons', function() {`
+      `//  expect(homePage.viewOnGitHubButton.isDisplayed()).toBe(true);`
+     `//});`
+
+
+  `});`
+
