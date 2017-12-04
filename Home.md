@@ -121,8 +121,11 @@ protractor configuration.js --suite=create
 
 configuration.js suites details:
 
-suites: {
-    smoke: './smoke/*.spec.js',
-     func : './**/*.spec.js',
-     regression: './ratings/*.spec.js'
-}
+`suites: {`
+
+    `smoke: './smoke/*.spec.js',`
+
+     `func : './**/*.spec.js',`
+
+     `regression: './regression/*.spec.js'`
+`}`
