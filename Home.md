@@ -229,7 +229,7 @@ Sample data to run data driven test:
 `}`
 
 
-**Sample spec file to test above data **:
+**Sample spec file to test above data:**
 
 `var employee = require('./employeeData.module.js');`
 `var using = require('jasmine-data-provider');`
