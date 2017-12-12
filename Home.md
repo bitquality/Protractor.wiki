@@ -259,3 +259,8 @@ Sample data to run data driven test:
         `browser.ignoreSynchronization = false;`
     `})`
 `})`
+
+
+**Create Launch Configuration for Visual Studio Code**:
+
+Click on the Debugging icon in the View Bar on the side of VS Code. Click on the Configure gear icon on the Debug view top bar, choose Node.js as the debug environment and VS Code will generate a launch.json file under your workspace's .vscode folder.
