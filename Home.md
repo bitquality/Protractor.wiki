@@ -1,6 +1,6 @@
 **Welcome to the Protractor wiki!**
 
-Protractor is an end to end test framework for AngualrJS applications.
+Protractor is based on selenium webdriverjs and uses JavaScript for test development. Protractor has handy element location support for angularjs, and provides an end to end test framework for AngualrJS applications.
 
 Install Node.js
 
@@ -264,3 +264,4 @@ Sample data to run data driven test:
 **Create Launch Configuration for Visual Studio Code**:
 
 Click on the Debugging icon in the View Bar on the side of VS Code. Click on the Configure gear icon on the Debug view top bar, choose Node.js as the debug environment and VS Code will generate a launch.json file under your workspace's .vscode folder.
+
