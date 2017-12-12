@@ -265,3 +265,22 @@ Sample data to run data driven test:
 
 Click on the Debugging icon in the View Bar on the side of VS Code. Click on the Configure gear icon on the Debug view top bar, choose Node.js as the debug environment and VS Code will generate a launch.json file under your workspace's .vscode folder.
 
+give the configuration information like shown below:
+
+` "configurations": [`
+        `{`
+            `"name": "Launch Local Web",`
+            `"type": "node",`
+            `"request": "launch",`
+            `"program": "/Users/user12/Documents/Work/automationdir/node_modules/protractor/bin/protractor",`
+            `"stopOnEntry": false,`
+            `"args": ["/Users/user12/Documents/Work/automationdir/conf.js"],`
+            `"cwd": "${workspaceRoot}",`
+            `"preLaunchTask": null`
+        `},`
+
+
+If you are using the node_modules from your nodejs project then make sure you update driver and start driver:
+
+node_modules/protractor/bin/webdriver-manager update
+node_modules/protractor/bin/webdriver-manager start
