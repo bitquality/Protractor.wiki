@@ -312,18 +312,26 @@ Click on the Debugging icon in the View Bar on the side of VS Code. Click on the
 
 give the configuration information like shown below:
 
-` "configurations": [`
-        `{`
-            `"name": "Launch Local Web",`
-            `"type": "node",`
-            `"request": "launch",`
-            `"program": "/Users/user12/Documents/Work/automationdir/node_modules/protractor/bin/protractor",`
-            `"stopOnEntry": false,`
-            `"args": ["/Users/user12/Documents/Work/automationdir/conf.js"],`
-            `"cwd": "${workspaceRoot}",`
-            `"preLaunchTask": null`
-        `},`
+`"configurations": [`
 
+        `{`
+
+            `"type": "node",`
+
+            `"request": "launch",`
+
+            `"name": "Launch Program VSCode",`
+
+            `"program": "${workspaceRoot}/node_modules/protractor/bin/protractor",`
+
+            `"stopOnEntry": true,`
+
+            `"args":[`
+
+                `"${workspaceFolder}/cloud-conf-android.js"`
+            `]`
+
+        `},`
 
 If you are using the node_modules from your nodejs project then make sure you update driver and start driver:
 
