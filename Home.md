@@ -335,5 +335,6 @@ give the configuration information like shown below:
 
 If you are using the node_modules from your nodejs project then make sure you update driver and start driver if you want to `run tests Locally`:
 
-node_modules/protractor/bin/webdriver-manager update
-node_modules/protractor/bin/webdriver-manager start
+`node_modules/protractor/bin/webdriver-manager update`
+
+`node_modules/protractor/bin/webdriver-manager start`
