@@ -23,22 +23,41 @@ Protractor Configuration(e.g. protractor.android.conf.js) for device testing:
 
 
 `exports.config = {`
+
 	`seleniumAddress: 'http://0.0.0.0:4723/wd/hub',`
+
 	`framework: 'jasmine',`
+
 	`multiCapabilities:`
+
 	`[`
-        `{`
-        `browserName: '',`
-        `app: '[ABSOLUTE_PATH_TO_APK/ABSOLUTE_PATH_TO_APP]',`
-        `bundleId: '[com..],`
-        `deviceName: '[ACTUAL_DEVICE_NAME]',`
-        `platformName: '[Android/iOS]',`
-        `platformVersion: '[ANDROID_VERSION/iOS_VERSION]',`
-        `udid: '[ONLY_FOR_iOS=THE_UDID_OF_DEVICE]'`
-        `autoWebview : true,`
-        `autoWebviewTimeout: 10000,`
-        `autoAcceptAlerts: 'true'`
-    `},`
+
+        `{`   
+		`browserName: '',`
+		`name: 'Nexus_5X_API_27:5554-English',`
+		`logName: 'Nexus_5X_API_27:5554-English',`
+		`platformName: 'Android',//iOS`
+		`platformVersion: '5.1',`
+		`appPackage: 'com.cic.banking',`
+		`deviceName: 'Android Emulator',`
+		`automationName: 'Appium',`
+		`autoWebview: true,`
+		`autoGrantPermissions: true,`
+		`nativeWebScreenshot: true,`
+		`avd: 'emulator-5554',`
+		`//udid: '[ONLY_FOR_iOS=THE_UDID_OF_DEVICE]',`
+		`dontStopAppOnReset: false,`
+		`bundleId: '[com..]',`
+		`appActivity: 'com.cic.banking.MainActivity',`
+		`appWaitActivity: 'com.cic.banking.MainActivity',`
+		`waitForPackage: 'com.cic.banking.MainActivity',`
+		`newCommandTimeout: '5000',`
+		`app: '/Users/user123/Documents/Workspace/apps/facebookSNAPSHOT.apk',`
+		
+		`shardTestFiles: true, //for parallel run`
+		`autoWebviewTimeout: 10000,`
+                `autoAcceptAlerts: 'true'`
+	     `},`
 
 
 
