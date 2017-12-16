@@ -26,6 +26,7 @@ Protractor Configuration(e.g. protractor.android.conf.js) for device testing:
 
 	`seleniumAddress: 'http://0.0.0.0:4723/wd/hub',`
 
+	rootElement:'app',
 	`framework: 'jasmine',`
 
 	`multiCapabilities:`
@@ -59,5 +60,11 @@ Protractor Configuration(e.g. protractor.android.conf.js) for device testing:
                 `autoAcceptAlerts: 'true'`
 	     `},`
 
+ `    suites:`
+	`{`
+	`unit: 'test/unit/*.js'`
 
+	`},`
+	`//To run one spec file`
+	`//specs: ['spec/*.js']`
 
