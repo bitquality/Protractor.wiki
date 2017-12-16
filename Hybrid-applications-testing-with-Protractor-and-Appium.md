@@ -44,7 +44,7 @@ Protractor Configuration(e.g. protractor.android.conf.js) for device testing:
 		`autoWebview: true,`
 		`autoGrantPermissions: true,`
 		`nativeWebScreenshot: true,`
-		`avd: 'emulator-5554',`
+		`//avd: 'emulator-5554',`//not really reqd
 		`//udid: '[ONLY_FOR_iOS=THE_UDID_OF_DEVICE]',`
 		`dontStopAppOnReset: false,`
 		`bundleId: '[com..]',`
