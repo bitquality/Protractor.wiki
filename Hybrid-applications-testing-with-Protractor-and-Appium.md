@@ -73,9 +73,15 @@ Protractor Configuration(e.g. protractor.android.conf.js) for device testing:
 Add the following to the exports.config for integrating cucumber.
 
 `framework: 'custom',`
+
     `frameworkPath: require.resolve('protractor-cucumber-framework'),`
+
     `cucumberOpts: {`
+
         `require: ['features/step_definitions/*_steps.js', 'features/support/*.js'],`
+
         `format: 'pretty'`
+
         `//,tags: '@dev'`
+
     `},`
