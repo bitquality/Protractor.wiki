@@ -73,7 +73,7 @@ exports.config = {
 	seleniumAddress: 'http://0.0.0.0:4723/wd/hub',
     framework: 'jasmine',
     specs: ['mytest.js'],
-    rootElement: '.ng-app',
+**    rootElement: '.ng-app',**
     capabilities: {
         platformName: 'Android',
         automationName: 'Appium',
