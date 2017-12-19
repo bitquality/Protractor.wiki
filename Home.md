@@ -1,5 +1,7 @@
 **Welcome to the Protractor wiki!**
 
+http://flashquartermaster.com/2016/08/02/automated-cross-platform-testing-of-ios-and-android-hybrid-ionic-cordova-angular-apps-using-cucumber-protractor-chai-and-appium/
+
 Protractor tries to find the elements by switching the context to WebView ? Try the below code and find out.
 
 When using NPM, the first thing to do is an `npm init` for existing/new project, which will set up a package.json file for us based off our answers to its survey. This package.json describes our module, and in it we can see a list of all installed dependencies and devDependencies that we have installed and added to our project.
