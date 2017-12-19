@@ -67,45 +67,45 @@ Add a dependency to your package.json and whenever you do this run npm install c
 **Sample config.js you need to add** :
 
 
-exports.config = {
+`exports.config = {`
     
-	setTimeout:50000,
-	seleniumAddress: 'http://0.0.0.0:4723/wd/hub',
-    framework: 'jasmine',
-    specs: ['mytest.js'],
-**    rootElement: '.ng-app',**
-    capabilities: {
-        platformName: 'Android',
-        automationName: 'Appium',
-        browserName: '',
-        autoWebview: true,
-        deviceName: 'emulator-5554',
-		app: '/Users/gkml/Downloads/android-debug.apk',
-    },
-    baseUrl: '',
+	`setTimeout:50000,`
+	`seleniumAddress: 'http://0.0.0.0:4723/wd/hub',`
+    `framework: 'jasmine',`
+    `specs: ['mytest.js'],`
+`**    rootElement: '.ng-app',**`
+    `capabilities: {`
+        `platformName: 'Android',`
+        `automationName: 'Appium',`
+        `browserName: '',`
+        `autoWebview: true,`
+        `deviceName: 'emulator-5554',`
+		`app: '/Users/gkml/Downloads/android-debug.apk',`
+    `},`
+    `baseUrl: '',`
 
-    // configuring wd in onPrepare
-    // wdBridge helps to bridge wd driver with other selenium clients
-    // See https://github.com/sebv/wd-bridge/blob/master/README.md
-    onPrepare: function () {
-        var wd = require('wd'),
-            protractor = require('protractor'),
-            wdBridge = require('wd-bridge')(protractor, wd);
+    `// configuring wd in onPrepare`
+    `// wdBridge helps to bridge wd driver with other selenium clients`
+    `// See https://github.com/sebv/wd-bridge/blob/master/README.md`
+    `onPrepare: function () {`
+        `var wd = require('wd'),`
+            `protractor = require('protractor'),`
+            `wdBridge = require('wd-bridge')(protractor, wd);`
 
-        wdBridge.initFromProtractor(exports.config);
+        `wdBridge.initFromProtractor(exports.config);`
 
-        //To navigate using file:// rather than http://
-        var defer = protractor.promise.defer();
+        `//To navigate using file:// rather than http://`
+        `var defer = protractor.promise.defer();`
 
-         browser.executeScript('return window.location;').then( function(location){
-             browser.resetUrl = 'file://';
-             browser.baseUrl = location.origin + location.pathname;
-             defer.fulfill();
-         });
+         `browser.executeScript('return window.location;').then( function(location){`
+             `browser.resetUrl = 'file://';`
+             `browser.baseUrl = location.origin + location.pathname;`
+             `defer.fulfill();`
+         `});`
 
-         return defer.promise;
-    }
-};
+         `return defer.promise;`
+    `}`
+`};`
 
 **Sample mytest.js script**: 
 
