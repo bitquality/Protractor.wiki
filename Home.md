@@ -33,7 +33,7 @@ browser package manager libraries need to run client side code to run.
 
 Open VSCode , Add Folder to Workspace
 
-Run the command npm init and add a configuration like below to the package.json:
+Run the command `npm init` and add a configuration like below to the package.json:
 
 `"name": "npm",`
   `"version": "1.0.0",`
@@ -43,7 +43,15 @@ Run the command npm init and add a configuration like below to the package.json:
     `"test": "echo \"Error: no test specified\" && exit 1"`
   `},`
 
-Any dependency you will install now will be added to a local node_modules folder after you run e.g. npm install protractor, if this folder doesn't exist it will install it.
+Any dependency you will install now will be added to a local node_modules folder after you run ` npm install`, if this folder doesn't exist it will create it on any dependency installation. If your package.json is empty and no dependencies defined then it wont create node_modules folder.
+
+Add a dependency to your package.json and whenever you do this run npm install command and it will install dependencies and create node_modules folder.
+
+`"author": "",`
+  `"license": "ISC",`
+  `"dependencies": {`
+    `"protractor": "^5.2.2"`
+  `}`
 
 
 **Sample config.js you need to add** :
