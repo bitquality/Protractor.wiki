@@ -2,6 +2,14 @@
 
 Protractor tries to find the elements by switching the context to WebView ? Try the below code and find out.
 
+When using NPM, the first thing to do is an `npm init` for existing/new project, which will set up a package.json file for us based off our answers to its survey. This package.json describes our module, and in it we can see a list of all installed dependencies and devDependencies that we have installed and added to our project.
+
+The difference between these two, is that devDependencies are modules which are only required during development, while dependencies are modules which are also required at runtime.
+
+To save a dependency as a devDependency on installation we need to do an npm install --save-dev, instead of just an npm install --save. A nice shorthand for installing a devDependency that I like to use is npm i -D. The shorthand for saving a regular dependency is -S instead of -D.
+
+
+
 **Prerequisites**:
 
 Protractor is based on selenium webdriverjs and uses JavaScript for test development. Protractor has handy element location support for angularjs, and provides an end to end test framework for AngualrJS applications.
