@@ -73,15 +73,25 @@ Add a dependency to your package.json and whenever you do this run npm install c
 	`seleniumAddress: 'http://0.0.0.0:4723/wd/hub',`
     `framework: 'jasmine',`
     `specs: ['mytest.js'],`
+
 `**    rootElement: '.ng-app',**`
+
     `capabilities: {`
+
         `platformName: 'Android',`
+
         `automationName: 'Appium',`
+
         `browserName: '',`
+
         `autoWebview: true,`
+
         `deviceName: 'emulator-5554',`
+
 		`app: '/Users/gkml/Downloads/android-debug.apk',`
+
     `},`
+
     `baseUrl: '',`
 
     `// configuring wd in onPrepare`
