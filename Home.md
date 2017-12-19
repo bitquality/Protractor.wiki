@@ -66,52 +66,62 @@ Add a dependency to your package.json and whenever you do this run npm install c
 
 **Sample config.js you need to add** :
 
-`exports.config = {`
-	`setTimeout:50000,`
-	`seleniumAddress: 'http://0.0.0.0:4723/wd/hub',`
-    `framework: 'jasmine',`
-    `specs: ['mytest.js'],`
-	`multiCapabilities:`
-	`[`
-        `{`
-            `browserName: '',`
-            `recreateChromeDriverSessions: true,`
-            `platformName: 'Android',//iOS`
-            `appPackage: 'com.capco.apricot',`
-            `deviceName: 'emulator-5554',// '3300555e39a14231',//  emulator-5554emulator-5554`
-            `automationName: 'Appium',`
-            `autoWebview: true,`
-            `noReset: true,`
-            `nativeWebScreenshot: true,`
-            `dontStopAppOnReset: false,`
-            `appActivity: 'com.capco.apricot.MainActivity',`
-            `appWaitActivity: 'com.capco.apricot.MainActivity',`
-            `newCommandTimeout: '5000',`
-            `app: '/Users/gkml/Downloads/android-debug-apricot.apk',`
-            `autoWebviewTimeout: 30000,`
-        `}`
-`]`
-`}`
 
-**Sample test script**: 
+exports.config = {
+    
+	setTimeout:50000,
+	seleniumAddress: 'http://0.0.0.0:4723/wd/hub',
+    framework: 'jasmine',
+    specs: ['mytest.js'],
+    rootElement: '.ng-app',
+    capabilities: {
+        platformName: 'Android',
+        automationName: 'Appium',
+        browserName: '',
+        autoWebview: true,
+        deviceName: 'emulator-5554',
+		app: '/Users/gkml/Downloads/android-debug.apk',
+    },
+    baseUrl: '',
 
-`describe('angularjs homepage todo list', function() {`
+    // configuring wd in onPrepare
+    // wdBridge helps to bridge wd driver with other selenium clients
+    // See https://github.com/sebv/wd-bridge/blob/master/README.md
+    onPrepare: function () {
+        var wd = require('wd'),
+            protractor = require('protractor'),
+            wdBridge = require('wd-bridge')(protractor, wd);
 
-    `it('should add a todo', function() {`
-        `browser.get('https://angularjs.org');`
-        `element(by.model('todoList.todoText')).sendKeys('write first protractor test');`
-        `element(by.css('[value="add"]')).click();`
-      
-        `var todoList = element.all(by.repeater('todo in todoList.todos'));`
-        `expect(todoList.count()).toEqual(3);`
-        `expect(todoList.get(2).getText()).toEqual('write first protractor test');`
-      
-        `// You wrote your first test, cross it off the list`
-        `todoList.get(2).element(by.css('input')).click();`
-        `var completedAmount = element.all(by.css('.done-true'));`
-        `expect(completedAmount.count()).toEqual(2);`
-    `});`
-`});`
+        wdBridge.initFromProtractor(exports.config);
+
+        //To navigate using file:// rather than http://
+        var defer = protractor.promise.defer();
+
+         browser.executeScript('return window.location;').then( function(location){
+             browser.resetUrl = 'file://';
+             browser.baseUrl = location.origin + location.pathname;
+             defer.fulfill();
+         });
+
+         return defer.promise;
+    }
+};
+
+**Sample mytest.js script**: 
+
+
+describe('angularjs hybrid app demo', function() {
+
+    beforeEach(function() {
+        console.log('started...');
+    });
+
+    it('enter data in any input field', function() {
+        element.all(by.xpath('//input')).last().sendKeys('Gopi');
+        
+    });
+});
+
 
 **Running protractor tests:**
 
