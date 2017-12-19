@@ -16,7 +16,7 @@ desktop chrome browser to inspect elements
 `Make sure setWebContentsDebuggingEnabled is set to true.`
 
 
-
+**Prerequisites**:
 
 Protractor is based on selenium webdriverjs and uses JavaScript for test development. Protractor has handy element location support for angularjs, and provides an end to end test framework for AngualrJS applications.
 
@@ -46,19 +46,38 @@ browser package manager libraries need to run client side code to run.
 
 Grunt is a task-based command line build tool for JavaScript projects. Here's the idea: when working on a JavaScript project, there are a bunch of things you'll want to do regularly.
 
+**Setting up protractor VSCode project**:
+
+Open VSCode , Add Folder to Workspace
+
+Run the command npm init and add a configuration like below to the package.json:
+
+`"name": "npm",`
+  `"version": "1.0.0",`
+  `"description": "",`
+  `"main": "config.js",`
+  `"scripts": {`
+    `"test": "echo \"Error: no test specified\" && exit 1"`
+  `},`
+
+Any dependency you will install now will be added to a local node_modules folder after you run e.g. npm install protractor, if this folder doesn't exist it will install it.
+
+
+
 
 **Running protractor tests:**
 
-protractor conf.js
+`webdriver-manager update`
 
-webdriver-manager start
+`webdriver-manager start `
 
-e.g. protractor will start 
+In another Terminal Window:
 
-localhost:4444/wd/hub/static/resource/hub.html
+`protractor conf.js`
 
 
-AngularJS Install Command:
+AngularJS Install Commands:
+
 npm install -g @angular or 
 npm install -g @angular/cli
 
