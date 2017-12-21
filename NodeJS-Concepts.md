@@ -154,3 +154,49 @@ C:\MyNodeProj> npm update -<package name>-
 Use the following command to remove a local package from your project.
 
 C:\>npm uninstall -<package name>-
+
+**NodeJS Debugging:**
+
+You can debug Node.js application using various tools including following:
+
+1. Core Node.js debugger
+2. Node Inspector
+3. Built-in debugger in IDEs
+
+Use node inspector tool to debug a simple Node.js application contained in app.js file.
+
+**Core Node.js Debugger**:
+
+Node.js provides built-in non-graphic debugging tool that can be used on all platforms. It provides different commands for debugging Node.js application.
+
+Consider the following simple Node.js application contained in app.js file.
+
+app.js
+
+var fs = require('fs');
+
+fs.readFile('test.txt', 'utf8', function (err, data) {
+    
+    debugger;
+
+    if (err) throw err;
+    
+    console.log(data);
+});
+
+Write debugger in your JavaScript code where you want debugger to stop. For example, we want to check the "data" parameter in the above example. So, write debugger; inside callback function as above.
+
+Now, to debug the above application, run the following command.
+
+The above command starts the debugger and stops at the first line.
+
+The following table lists important debugging commands:
+
+* Command	Description
+* next	Stop at the next statement.
+* cont	Continue execute and stop at the debugger statement if any.
+* step	Step in function.
+* out	Step out of function.
+* watch	Add the expression or variable into watch.
+* watcher	See the value of all expressions and variables added into watch.
+* Pause	Pause running code.
