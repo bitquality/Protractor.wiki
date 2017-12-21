@@ -147,3 +147,10 @@ C:\MyNodeProj> npm install -g express
 To update the package installed locally in your Node.js project, navigate the command prompt or terminal window path to the project folder and write the following update command.
 
 C:\MyNodeProj> npm update <package name>
+
+
+**Uninstall Packages:**
+
+Use the following command to remove a local package from your project.
+
+C:\>npm uninstall <package name>
