@@ -1,3 +1,6 @@
+Node.js supports JavaScript language. So, JavaScript syntax on Node.js is similar to the browser's JavaScript syntax.
+
+
 Module in Node.js is a simple or complex functionality organized in single or multiple JavaScript files which can be reused throughout the Node.js application.
 
 **Module Types**:
