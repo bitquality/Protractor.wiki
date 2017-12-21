@@ -134,3 +134,11 @@ The package.json of NodejsConsoleApp project will look something like below.
 `}`
 
 
+**Install Package Globally**:
+
+NPM can also install packages globally so that all the node.js application on that computer can import and use the installed packages. NPM installs global packages into /<User>/local/lib/node_modules folder.
+
+Apply -g in the install command to install package globally. For example, the following command will install ExpressJS globally.
+
+C:\MyNodeProj> npm install -g express
+
