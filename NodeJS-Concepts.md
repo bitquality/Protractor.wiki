@@ -234,3 +234,17 @@ open another terminal window or command prompt in Windows and start debugging us
 
 Refresh the browser and you will see that it stops at the first line of the program as shown below
 
+**Enums in Node.JS**:
+
+`export enum FindByType {`
+
+
+  `XPATH = 'XPATH',`
+
+  `ID = 'ID',`
+
+  `NAMe = 'NAME',`
+
+  `CSSSelector = 'CSSSelector',`
+  
+`}`
