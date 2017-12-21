@@ -31,16 +31,27 @@ In Node.js, module should be placed in a separate JavaScript file. So, create a 
 `file Log.js`:
 
 `var log = {`
+
             `info: function (info) { `
+
                 `console.log('Info: ' + info);`
+
             `},`
+
             `warning:function (warning) { `
+
                 `console.log('Warning: ' + warning);`
+
             `},`
+
             `error:function (error) { `
+
                 `console.log('Error: ' + error);`
+
             `}`
+
     `};`
+
 
 `module.exports = log`
 
@@ -64,4 +75,5 @@ app.js
 In the above example, app.js is using log module. First, it loads the logging module using require() function and specified path where logging module is stored. Logging module is contained in Log.js file in the root folder. So, we have specified the path './Log.js' in the require() function. The '.' denotes a root folder.
 
 The require() function returns a log object because logging module exposes an object in Log.js using module.exports. So now you can use logging module as an object and call any of its function using dot notation e.g myLogModule.info() or myLogModule.warning() or myLogModule.error()
+
 
