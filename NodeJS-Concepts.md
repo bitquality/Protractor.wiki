@@ -10,8 +10,11 @@ FileName convention for JS:
 Examples:
 
 `jquery-1.4.2.min.js`
+
 `jquery.plugin-0.1.js`
+
 `myapp.invoice.js`
+
 `product-name.plugin-ver.sion.filetype.js`
 
 **Advantages of Node.js**:
