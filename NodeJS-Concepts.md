@@ -108,16 +108,29 @@ The package.json of NodejsConsoleApp project will look something like below.
 `package.json`
 
 `{`
+
   `"name": "NodejsConsoleApp",`
+
   `"version": "0.0.0",`
+
   `"description": "NodejsConsoleApp",`
+
   `"main": "app.js",`
+
   `"author": {`
+
     `"name": "Dev",`
+
     `"email": ""`
+
   `},`
+
   `"dependencies": {`
+
     `"express": "^4.13.3"`
+
   `}`
+
 `}`
+
 
