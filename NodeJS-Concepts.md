@@ -200,3 +200,22 @@ The following table lists important debugging commands:
 * watch	Add the expression or variable into watch.
 * watcher	See the value of all expressions and variables added into watch.
 * Pause	Pause running code.
+
+Install Node Inspector:
+
+`npm install -g node-inspector`
+
+Run it using node-inspector command as shown below:
+
+`node-inspector --web-port=5500`
+
+Now, open Google Chrome browser and enter the URL given by above command:
+
+e.g.  `http://127.0.0.1:8080/?ws=127.0.0.1:8080&port=5858`
+
+open another terminal window or command prompt in Windows and start debugging using the following command.
+
+> node --debug-brk app.js
+
+Refresh the browser and you will see that it stops at the first line of the program as shown below
+
