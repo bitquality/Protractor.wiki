@@ -5,7 +5,9 @@ Module in Node.js is a simple or complex functionality organized in single or mu
 Node.js includes three types of modules:
 
 `1. Core Modules`
+
 `2. Local Modules`
+
 `3. Third Party Modules`
 
 **1. Core Modules**:
@@ -75,5 +77,18 @@ app.js
 In the above example, app.js is using log module. First, it loads the logging module using require() function and specified path where logging module is stored. Logging module is contained in Log.js file in the root folder. So, we have specified the path './Log.js' in the require() function. The '.' denotes a root folder.
 
 The require() function returns a log object because logging module exposes an object in Log.js using module.exports. So now you can use logging module as an object and call any of its function using dot notation e.g myLogModule.info() or myLogModule.warning() or myLogModule.error()
+
+
+**3. Third Party Modules**:
+
+Use the following command to install any third party module in your local Node.js project folder.
+
+C:\>npm install <package name>
+
+Update NPM to the latest version using the following command.
+
+`npm install npm -g`
+
+All the modules installed using NPM are installed under node_modules folder. The above command will create ExpressJS folder under node_modules folder in the root folder of your project and install Express.js there.
 
 
