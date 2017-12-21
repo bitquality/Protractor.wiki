@@ -1,5 +1,19 @@
 Node.js supports JavaScript language. So, JavaScript syntax on Node.js is similar to the browser's JavaScript syntax.
 
+FileName convention for JS:
+
+* Use all lowercase filenames.
+* Don't use spaces in the filename.
+* A dash is OK for a word separator
+
+
+Examples:
+
+`jquery-1.4.2.min.js`
+`jquery.plugin-0.1.js`
+`myapp.invoice.js`
+`product-name.plugin-ver.sion.filetype.js`
+
 **Advantages of Node.js**:
 
  1. Node.js is an open-source framework under MIT license. (MIT license is a free software license originating at the Massachusetts Institute of Technology (MIT).)
