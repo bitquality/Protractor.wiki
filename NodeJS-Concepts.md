@@ -91,4 +91,28 @@ Update NPM to the latest version using the following command.
 
 All the modules installed using NPM are installed under node_modules folder. The above command will create ExpressJS folder under node_modules folder in the root folder of your project and install Express.js there.
 
+**Add Dependency into package.json:**
 
+Use --save at the end of the install command to add dependency entry into package.json of your application.
+
+For example, the following command will install ExpressJS in your application and also adds dependency entry into the package.json.
+
+`C:\MyNodeProj> npm install express --save`
+
+The package.json of NodejsConsoleApp project will look something like below.
+
+**package.json**
+
+**{**
+  **"name": "NodejsConsoleApp",**
+  **"version": "0.0.0",**
+  **"description": "NodejsConsoleApp",**
+  **"main": "app.js",**
+  **"author": {**
+    **"name": "Dev",**
+    **"email": ""**
+  **},**
+  **"dependencies": {**
+    **"express": "^4.13.3"**
+  **}**
+**}**
