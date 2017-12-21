@@ -43,3 +43,20 @@ file Log.js:
     `};`
 
 `module.exports = log`
+
+
+In the above example of logging module, an object with three functions - info(), warning() and error(). At the end, it has assigned this object to module.exports. The module.exports in the above example exposes a log object as a module.
+
+The module.exports is a special object which is included in every JS file in the Node.js application by default. Use module.exports or exports to expose a function, object or variable as a module in Node.js.
+
+Now, let's use the above logging module in our application.
+
+To use local modules in your application, you need to load it using require() function in the same way as core module. However, you need to specify the path of JavaScript file of the module.
+
+The following example demonstrates how to use the above logging module contained in Log.js.
+
+app.js
+
+`var myLogModule = require('./Log.js');`
+
+`myLogModule.info('Node.js started');`
