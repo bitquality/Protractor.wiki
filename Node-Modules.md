@@ -1,0 +1,45 @@
+Module in Node.js is a simple or complex functionality organized in single or multiple JavaScript files which can be reused throughout the Node.js application.
+
+Module Types:
+
+Node.js includes three types of modules:
+
+`1. Core Modules`
+`2. Local Modules`
+`3. Third Party Modules`
+
+1. Core Modules:
+
+The core modules include bare minimum functionalities of Node.js. These core modules are compiled into its binary distribution and load automatically when Node.js process starts. However, you need to import the core module first in order to use it in your application.
+
+
+var module = require('module_name');
+
+e.g. var http = require('http');
+
+The require() function will return an object, function, property or any other JavaScript type, depending on what the specified module returns.
+
+2. Local Modules:
+
+Local modules are modules created locally in your Node.js application. These modules include different functionalities of your application in separate files and folders. You can also package it and distribute it via NPM, so that Node.js community can use it. For example, if you need to connect to MongoDB and fetch data then you can create a module for it, which can be reused in your application.
+
+
+Let's write simple logging module which logs the information, warning or error to the console.
+
+In Node.js, module should be placed in a separate JavaScript file. So, create a Log.js file and write the following code in it.
+
+file Log.js:
+
+`var log = {`
+            `info: function (info) { `
+                `console.log('Info: ' + info);`
+            `},`
+            `warning:function (warning) { `
+                `console.log('Warning: ' + warning);`
+            `},`
+            `error:function (error) { `
+                `console.log('Error: ' + error);`
+            `}`
+    `};`
+
+`module.exports = log`
