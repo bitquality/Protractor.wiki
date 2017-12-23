@@ -413,3 +413,10 @@ browser: e.g. browser.get()
 element and by: e.g. element(by.model('yourName'))
 
 protractor: e.g. protractor.Key
+
+
+**Single/multiple element search**:
+
+For Single element :` element( by.binding('appName') );`
+For multiple elements : 
+`element.all( by.css('[ng-click="openPage()"]') ).get(2).click(); // clicks the 3rd element`
