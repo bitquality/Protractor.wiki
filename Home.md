@@ -420,3 +420,28 @@ protractor: e.g. protractor.Key
 For Single element :` element( by.binding('appName') );`
 For multiple elements : 
 `element.all( by.css('[ng-click="openPage()"]') ).get(2).click(); // clicks the 3rd element`
+
+
+**Search for an element by Angular Bindings**:
+
+by.binding :
+element( by.binding('myModel') );
+angular HTML is 
+<span ng-bind="myModel"></span>
+<!-- or -->
+<span>{{myModel}}</span>
+
+by.model :
+element( by.model('myModel') );
+
+<input ng-model="myModel" />
+
+
+
+
+
+
+
+
+
+
