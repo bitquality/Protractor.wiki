@@ -441,8 +441,11 @@ by.repeater :
 `element( by.repeater('user in users').row(0).column('name') );`
 
 
-
-
+<ul>
+  <li ng-repeat="user in users">
+      <span>{{user.name}}</span>
+  </li>
+</ul>
 
 
 
