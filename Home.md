@@ -409,5 +409,7 @@ If you are using the node_modules from your nodejs project then make sure you up
 **Protractor global variables**
 
 browser: e.g. browser.get()
+
 element and by: e.g. element(by.model('yourName'))
+
 protractor: e.g. protractor.Key
