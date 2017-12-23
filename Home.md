@@ -422,7 +422,7 @@ For multiple elements :
 `element.all( by.css('[ng-click="openPage()"]') ).get(2).click(); // clicks the 3rd element`
 
 
-**Search for an element by Angular Bindings**:
+**Angular-specific locators**:
 
 by.binding :
 `element( by.binding('myModel') );`
@@ -435,6 +435,11 @@ by.model :
 `element( by.model('myModel') );`
 angular HTML is 
 `<input ng-model="myModel" />`
+
+by.repeater :
+
+`element( by.repeater('user in users').row(0).column('name') );`
+
 
 
 
