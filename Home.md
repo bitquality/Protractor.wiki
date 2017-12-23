@@ -447,8 +447,13 @@ by.repeater :
 `</ul>`
 
 by.css:
+
 `<button ng-click="sendMail()">Send mail!</button>`
+
 `element( by.css('[ng-click="sendMail()"]') );`
 
+SendKeys with EnterKey Actions:
+
+`element( by.model('commentText') ).sendKeys("Hi!", protractor.Key.ENTER);`
 
 
