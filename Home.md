@@ -425,16 +425,16 @@ For multiple elements :
 **Search for an element by Angular Bindings**:
 
 by.binding :
-element( by.binding('myModel') );
+`element( by.binding('myModel') );`
 angular HTML is 
-<span ng-bind="myModel"></span>
-<!-- or -->
-<span>{{myModel}}</span>
+`<span ng-bind="myModel"></span>`
+`<!-- or -->`
+`<span>{{myModel}}</span>`
 
 by.model :
-element( by.model('myModel') );
-
-<input ng-model="myModel" />
+`element( by.model('myModel') );`
+angular HTML is 
+`<input ng-model="myModel" />`
 
 
 
