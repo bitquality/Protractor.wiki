@@ -1,5 +1,5 @@
 `
-                            filterUiElementsPreProcessor = function (uiElements, index, locatorOrder, jsonUiIdentifiers) {
+                                filterUiElementsPreProcessor = function (uiElements, index, locatorOrder, jsonUiIdentifiers) {
                                 console.log('filterUiElementsPreProcessor called with ' + 'index ' + index + ' ,length ' + uiElements.length+'#####################');
                                 if (index >= uiElements.length) {
                                     return;
