@@ -1,81 +1,93 @@
-
-filterUiElementsPreProcessor=function (uiElements,index,locatorOrder,jsonUiIdentifiers) {
-    console.log('filterByPreProcess '+'index '+ index +' ,length '+uiElements.length);
+`
+filterUiElementsPreProcessor = function (uiElements, index, locatorOrder, jsonUiIdentifiers) {
+    console.log('filterUiElementsPreProcessor called with ' + 'index ' + index + ' ,length ' + uiElements.length+'#####################');
     if (index >= uiElements.length) {
         return;
     }
     return uiElements[index].getTagName()
-        .then(function(text){
-            return filterByLocatorOrder(uiElements[index],locatorOrder,0,jsonUiIdentifiers).then(function(success){
-                console.log('Search success? '+ success);
-                if(success){
+        .then(function (text) {
+            console.log('filter element '+index+' .....................................');
+            return filterByLocatorOrder(uiElements[index], locatorOrder, 0, jsonUiIdentifiers).then(function (success) {
+                console.log('Search success? ' + success);
+                if (success) {
                     console.log('success');
                     return uiElements[index];
                 }
-                else{
+                else {
                     console.log('not success');
-                    return filterUiElementsPreProcessor(uiElements,index+1,locatorOrder,jsonUiIdentifiers);
+                    return filterUiElementsPreProcessor(uiElements, index + 1, locatorOrder, jsonUiIdentifiers);
                 }
             })
-            .catch(
+                .catch(
                 // Log the rejection reason
-            (reason) => {
-                    console.log('Handle rejected promise ('+reason+') here.');                         
-            });
+                (reason) => {
+                    console.log('Handle rejected promise (' + reason + ') here.');
+                });
         });
-          
+
 }
 
-  function filterByLocatorOrder(uiElement,locatorOrder,index,jsonUiIdentifiers){
+filterByLocatorOrder=function (uiElement, locatorOrder, index, jsonUiIdentifiers) {
 
-            if (index >= locatorOrder.length) {
-                return false;
-            }
+    console.log('filterByLocatorOrder called..................');
+    if (!( index < locatorOrder.length )) {
 
-            var key = locatorOrder[index];
+        console.log('length exceeded.returning to next ');
+        return new Promise(function (resolve, reject) {
+                resolve(false);           
+//                reject();
+        });
+    }
 
-            if (jsonUiIdentifiers.hasOwnPropertyCI(key) && jsonUiIdentifiers[key] !== '' && jsonUiIdentifiers[key] !== 'undefined') {
-                console.log("filterByLocatorOrder called for " + key+ " ..->.with. "+ jsonUiIdentifiers[key]+' index'+index);//+ expect(uiElement.getAttribute('name')).not.toBe('undefined'));
+    var locator = locatorOrder[index];
 
-                if (key === 'name') {
-                    uiElement.getAttribute('name').then(function(nameText){
-                        if(nameText===jsonUiIdentifiers[key]){
-                            console.log('name found: ' + nameText);
-                            return true;
-                        }
-                        else
-                         return filterByLocatorOrder(uiElement,locatorOrder,index+1,jsonUiIdentifiers);
-                    });
-                }
-                else if (key === 'type') {
-                    uiElement.getAttribute('type').then(function(typeText){
-                        if(typeText===jsonUiIdentifiers[key]){
-                            console.log('type found: ' + typeText);
-                            return true;
-                        }
-                        else
-                           return filterByLocatorOrder(uiElement,locatorOrder,index+1,jsonUiIdentifiers);
-                    });
-                }
-                else if (key === 'partialLinkText') {
+    if (jsonUiIdentifiers.hasOwnPropertyCI(locator) && jsonUiIdentifiers[locator] !== '' && jsonUiIdentifiers[locator] !== 'undefined') {
+        console.log("Trying to filter by locator : " + locator + ",with: " + jsonUiIdentifiers[locator] + ' ,index:' + index);//+ expect(uiElement.getAttribute('name')).not.toBe('undefined'));
 
-                        return uiElement.getText().then(function(partialLinkText){
-                            console.log('partialLinkText of element is:' + partialLinkText);
-                            if(partialLinkText===jsonUiIdentifiers[key]){
-                                console.log('partialLinkText found: ' + partialLinkText+',,,,,,,returning,,,,,,,,,');
-                                return true;
-                            }
-                            else
-                            {
-                                return filterByLocatorOrder(uiElement,locatorOrder,index+1,jsonUiIdentifiers);        
-                            }
-                        });
+        if (locator === 'name') {
+            uiElement.getAttribute('name').then(function (nameText) {
+                if (nameText === jsonUiIdentifiers[locator]) {
+                    console.log('name found: ' + nameText);
+                    return true;
                 }
                 else
-                    return filterByLocatorOrder(uiElement,locatorOrder,index+1,jsonUiIdentifiers);
-               
+                    return filterByLocatorOrder(uiElement, locatorOrder, index + 1, jsonUiIdentifiers);
+            });
+        }
+        else if (locator === 'type') {
+            return uiElement.getAttribute('type').then(function (typeText) {
+                if (typeText === jsonUiIdentifiers[locator]) {
+                    console.log('type found: ' + typeText);
+                    return true;
+                }
+                else
+                    return filterByLocatorOrder(uiElement, locatorOrder, index + 1, jsonUiIdentifiers);
+            });
+        }
+        else if (locator === 'partialLinkText') {
+            if (jsonUiIdentifiers[locator] !== undefined || (jsonUiIdentifiers[locator] !== '')) {
+                console.log('find by partialLinkText');
+                return uiElement.getText().then(function (partialLinkText) {
+                    console.log('partialLinkText of element is:' + partialLinkText);
+                    if (partialLinkText === jsonUiIdentifiers[locator]) {
+                        console.log('partialLinkText found: ' + partialLinkText + ',,,,,,,returning,,,,,,,,,');
+                        return true;
+                    }
+                    else {
+                        return filterByLocatorOrder(uiElement, locatorOrder, index + 1, jsonUiIdentifiers);
+                    }
+                });
             }
-        return false;
-    //});
-}
+        }
+        else{
+         console.log('Not handling the locator: '+ locator+' ,will continue with next locator at index:'+(index + 1));
+         return filterByLocatorOrder(uiElement, locatorOrder, index + 1, jsonUiIdentifiers);
+        }
 
+    }
+    else{
+     console.log(locator+ ' is not a valid locator to filter by or user has not specified a value for it '+' ,will continue with next locator at index:'+(index + 1));
+     return filterByLocatorOrder(uiElement, locatorOrder, index + 1, jsonUiIdentifiers);
+    }
+
+}`
