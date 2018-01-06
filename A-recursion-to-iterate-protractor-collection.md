@@ -1,6 +1,7 @@
-`                     findUiElement: function (locatorOrder, jsonUiIdentifiers) {
+`                   
+                            findUiElement: function (locatorOrder, jsonUiIdentifiers) {
                             return new Promise((resolve, reject) => {
-                                console.log('***********************************Step:Start*******************************');
+                                 console.log('***********************************Step:Start*******************************');
 
                                 browser.sleep(2000);
                                 var bSuccess = false;
