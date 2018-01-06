@@ -1,3 +1,73 @@
+`                     findUiElement: function (locatorOrder, jsonUiIdentifiers) {
+                            return new Promise((resolve, reject) => {
+                                console.log('***********************************Step:Start*******************************');
+
+                                browser.sleep(2000);
+                                var bSuccess = false;
+
+                                var elements = {};
+                                var identifierTypes = ['tagName', 'id', 'name', 'partialLinkText', 'linkText', 'cssSelector', 'className', 'xpath', 'type'];
+                                var tagNameValue = jsonUiIdentifiers.hasOwnPropertyCI('tagName') ? jsonUiIdentifiers.getProp('tagName') : '';
+
+                                //lets get elements by tagname in any case ?
+                                var tagNameElements = [];
+                                // Get  date and time before fetching tag elements
+                                var now = new Date();
+                                console.log(now.getHours() + ":" + now.getMinutes() + ":" + now.getSeconds() + ":" + now.getMilliseconds());
+
+                                //console.log('........pushed.........'+text);
+                                //tagNameElements.push(uiElement);
+                                //now = new Date();
+                                //console.log(now.getHours() + ":" + now.getMinutes() + ":" + now.getSeconds() + ":" + now.getMilliseconds());
+
+                                //find elements by tag name when the locators to use are 
+                                if (locatorOrder.length > 0 && locatorOrder.indexOf('tagName') > -1) {
+                                    findUiElementByTagName(jsonUiIdentifiers.hasOwnPropertyCI('tagName') ? jsonUiIdentifiers.getProp('tagName') : '').then(function success(uiElements) {
+                                        console.log('No.of elements with tagName: ' + uiElements.length);
+                                        //for (let el of arr) {
+                                        //for (let uiElement of uiElements) {
+                                        console.log(' ????????????? ');
+                                        return resolve(filterUiElementsPreProcessor(uiElements, 0, locatorOrder, jsonUiIdentifiers));
+                                        /*
+                                        uiElements.forEach(function(prevElement, uiElement) {
+                                            uiElement.getTagName().then(function(text){
+                                                console.log('bSuccess? '  + bSuccess);
+                                                filterByLocatorOrder(uiElement,locatorOrder,jsonUiIdentifiers).then(function(success){
+                                                    console.log('Search success? '+ success);
+                                                    if(success){
+                                                        bSuccess=true;
+                                                        return resolve(uiElement);
+                                                    }
+                                                })
+                                                .catch(
+                                                    // Log the rejection reason
+                                                (reason) => {
+                                                        console.log('Handle rejected promise ('+reason+') here.');                         
+                                                });
+                                            });
+                                        });
+                                        */
+
+                                    });
+                                }
+                                else {
+                                    findByLocatorOrder(locatorOrder, jsonUiIdentifiers).then(function (success) {
+                                        console.log('search success? ' + success);
+                                        return resolve(success);
+
+                                    })
+                                        .catch(
+                                        // Log the rejection reason
+                                        (reason) => {
+                                            console.log('Handle rejected promise2 (' + reason + ') here.');
+                                        });
+                                }
+
+                            });
+                        },`
+
+
+
 `
 
                                                                 filterUiElementsPreProcessor = function (uiElements, index, locatorOrder, jsonUiIdentifiers) {
