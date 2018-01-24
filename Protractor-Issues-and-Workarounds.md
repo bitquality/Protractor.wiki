@@ -103,3 +103,7 @@ or:
 `expect(getTextAsInteger(numField)).toEqual(jasmine.any(Number));`
 `expect(getTextAsInteger(numField)).toBeGreaterThan(0);`
 
+**How to identify color of icon or Text**: 
+
+
+get the css class of element and read the color attribute of css class from its styles and split it with # and match it with expected color.
