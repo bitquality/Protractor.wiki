@@ -1,5 +1,9 @@
 **Issue & Solution**:
 
+ var childElement = element(by.id('parentElement')).element(by.css('span')); 
+
+
+
 // close a modal dialog, which causes an ajax view update
 `modal.closeButton.click();`
 // expect the ajax view to be updated
