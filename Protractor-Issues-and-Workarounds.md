@@ -120,3 +120,7 @@ get the css class of element and read the color attribute of css class from its 
 WebElement activeElement = driver.switchTo().activeElement();
 
 element(by.css('.element')).getCssValue('border-top').then(...)
+
+**Get element and get text in chrome console window**:
+
+$x('//*[@class="attrValue"]/text()');
