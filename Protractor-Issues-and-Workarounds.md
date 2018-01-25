@@ -107,3 +107,10 @@ or:
 
 
 get the css class of element and read the color attribute of css class from its styles and split it with # and match it with expected color.
+
+ String textColor = driver.findElement(By.xpath("//*[@id='pageFooter']/div[3]/div/span")).getCssValue("color");
+    String bkgColor = driver.findElement(By.xpath("//*[@id='pageFooter']/div[3]/div/span")).getCssValue("background-color");
+  
+**Get the highlighted Text:**
+
+WebElement activeElement = driver.switchTo().activeElement();
