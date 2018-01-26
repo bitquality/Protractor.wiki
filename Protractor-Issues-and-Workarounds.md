@@ -128,8 +128,12 @@ $x('//*[@class="attrValue"]/text()');
 
 **Running browser tests with protractor:**
 
+Enable Allow Remote Connection in Develop menu for Safari browser.
+
 `npm install -g appium-mac-driver`
+
 `webdriver-manager update`
+
 `webdriver-manager start`
 
 `describe('When you do x', function () {`
