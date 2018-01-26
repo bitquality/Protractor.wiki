@@ -124,3 +124,31 @@ element(by.css('.element')).getCssValue('border-top').then(...)
 **Get element and get text in chrome console window**:
 
 $x('//*[@class="attrValue"]/text()');
+
+
+**Running browser tests with protractor:**
+
+`npm install -g appium-mac-driver`
+`webdriver-manager update`
+`webdriver-manager start`
+
+`describe('When you do x', function () {`
+    `beforeEach(function () {`
+      `console.log('started...');`
+      `browser.waitForAngularEnabled(false);`
+      `browser.get("http://www.bing.com");`
+
+    `});`
+   
+    `it(' should happen', function () {`
+        `element(by.id('sb_form_q')).sendKeys('Gopi');`
+        `browser.sleep(5000);`
+        `element(by.id('sb_form_q')).click();`
+
+    `});`
+
+    `afterEach(function () {`
+        `browser.ignoreSynchronization = true;`
+      `});`
+
+  `});`
