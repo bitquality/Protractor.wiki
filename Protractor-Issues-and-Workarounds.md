@@ -156,3 +156,11 @@ Enable Allow Remote Connection in Develop menu for Safari browser.
       `});`
 
   `});`
+
+
+  capabilities: {
+
+        'browserName': 'safari',
+    
+    },
+
