@@ -1,5 +1,10 @@
 **Welcome to the Protractor wiki!**
 
+selenium webdriver for js:
+
+**http://seleniumhq.github.io/selenium/docs/api/javascript/index.html**
+
+
 http://flashquartermaster.com/2016/08/02/automated-cross-platform-testing-of-ios-and-android-hybrid-ionic-cordova-angular-apps-using-cucumber-protractor-chai-and-appium/
 
 Protractor tries to find the elements by switching the context to WebView ? Try the below code and find out.
